@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Download HKU Models for Apple silicon and connect WorkBuddy to chat and image models with your own HKU Staff GenAI subscription.">
+  <title>HKU Models for Mac</title>
+  <link rel="icon" href="app-icon.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <a href="#main" class="skip-link">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a href="#top" class="brand"><img src="app-icon.png" width="32" height="32" alt="">HKU Models</a>
+      <nav aria-label="Main navigation">
+        <a href="#install">Install</a>
+        <a href="#workbuddy">WorkBuddy</a>
+        <a href="https://github.com/spicinutella/hku-models">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="intro">
+        <h1 id="hero-title">HKU models <span>on your Mac.</span></h1>
+        <p>Bring GPT and Gemini to WorkBuddy with your HKU Staff GenAI subscription. One Mac app connects four chat models and two image generators.</p>
+        <a class="download" href="https://github.com/spicinutella/hku-models/releases/download/v1.1.0/HKU-Models-1.1.0-macOS-arm64.zip"><span class="download-icon" aria-hidden="true"></span>Download for Mac</a>
+        <p class="compatibility">Version 1.1.0 <span aria-hidden="true">/</span> Apple silicon <span aria-hidden="true">/</span> macOS 14+</p>
+      </div>
+      <figure class="product-preview">
+        <div class="preview-stage"><img class="app-preview" src="app-preview.png" alt="HKU Models app window on macOS"></div>
+        <figcaption><span>The Mac app</span><a href="app-preview.png">View full size</a></figcaption>
+      </figure>
+    </section>
+
+    <div class="guide">
+      <section class="guide-section wrap" id="install" aria-labelledby="install-title">
+        <div class="section-heading">
+          <h2 id="install-title">Install on Mac</h2>
+          <p>Have a primary or secondary key from your HKU Staff GenAI Services subscription handy for the first launch.</p>
+          <a href="https://developer.hku.hk/apis">HKU developer portal</a>
+        </div>
+        <ol class="steps">
+          <li><h3>Move the app to Applications</h3>
+            <p>Download and unzip the Mac release. Drag <strong>HKU Models.app</strong> to Applications, then double-click it in Finder.</p>
+            <details><summary>If macOS asks about the developer</summary>
+              <p>This release uses an ad-hoc signature and has no Apple notarization. Verify the ZIP against the <a href="https://github.com/spicinutella/hku-models/releases/download/v1.1.0/SHA256SUMS.txt">published SHA-256 checksum</a> and confirm that you trust the source before allowing it to open.</p>
+              <p>After you try opening the verified app, open <strong>System Settings › Privacy &amp; Security</strong>, select <strong>Open Anyway</strong>, then confirm. <a href="https://support.apple.com/en-hk/102445">Apple’s guide to opening downloaded apps</a></p>
+            </details>
+          </li>
+          <li><h3>Save your subscription key</h3>
+            <p>At first launch, enter your own subscription key only in the Mac app and choose <strong>Save Key</strong>. The app keeps it in your Mac’s login Keychain and uses it for requests to HKU. To replace it later, choose <strong>Subscription Key…</strong>. <a href="subscription-setup.png">View the key setup screen</a>.</p>
+          </li>
+        </ol>
+      </section>
+      <section class="guide-section wrap" id="workbuddy" aria-labelledby="workbuddy-title">
+        <div class="section-heading">
+          <h2 id="workbuddy-title">Use WorkBuddy</h2>
+          <p>Keep HKU Models running while you chat. You can close its window once it shows <strong>Adapter is ready</strong>.</p>
+        </div>
+        <ol class="steps">
+          <li><h3>Configure WorkBuddy</h3>
+            <p>Quit WorkBuddy. In HKU Models, choose <strong>Configure WorkBuddy</strong>, then reopen WorkBuddy. This adds the chat models to the model picker and registers the <code>hku-staff</code> tools.</p>
+          </li>
+          <li><h3>Choose your chat model</h3>
+            <p>Start a chat, open the model picker and choose an HKU entry under <strong>Custom models</strong>. Send a short message to check your subscription. Each chat model starts at its highest supported reasoning level.</p>
+            <ul class="model-list" aria-label="Chat models and default reasoning levels">
+              <li><span>GPT-6.2 Sol</span><span>xHigh</span></li>
+              <li><span>GPT-6.2 Astra</span><span>xHigh</span></li>
+              <li><span>Gemini 4 Carbon</span><span>High</span></li>
+              <li><span>Gemini 4 Hydrogen</span><span>xHigh</span></li>
+            </ul>
+          </li>
+          <li><h3>Generate an image</h3>
+            <p>In WorkBuddy, open <strong>Connectors › Custom connectors › hku-staff</strong> and enable the connector if prompted. In a chat with tool access, ask it to use <code>generate_hku_image</code> with <strong>GPT Image 2.5 Sunburst</strong> or <strong>Gemini Nano Banana 2.1</strong>. Describe the image you want. Find the result in your Pictures folder under <strong>HKU Models</strong>.</p>
+            <details><summary>Connect another MCP client</summary>
+              <p>In a client that supports Model Context Protocol (MCP), add a local <strong>stdio</strong> server. Set its command and single argument as shown below. The client starts the tool process when it needs it.</p>
+              <dl class="command"><dt>Command</dt><dd><code>/Applications/HKU Models.app/Contents/MacOS/HKUModels</code></dd><dt>Argument</dt><dd><code>--mcp</code></dd></dl>
+            </details>
+          </li>
+        </ol>
+      </section>
+    </div>
+  </main>
+  <footer><div class="wrap footer-inner">
+    <p>HKU Models <span>Independent community project.</span></p>
+    <nav aria-label="Project links"><a href="https://github.com/spicinutella/hku-models/releases/tag/v1.1.0">Release notes</a><a href="https://github.com/spicinutella/hku-models/issues">Report an issue</a></nav>
+  </div></footer>
+</body>
+</html>

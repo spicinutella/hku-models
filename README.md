@@ -1,5 +1,7 @@
 # HKU Models for Mac
 
+This is not an official app developed by the University nor is its usage encouraged by anymeans, please use it at your own discreation. The creator of this software/skill should not be held accountable for any malicious or abusive use of university's resources.
+
 Use your HKU Staff GenAI subscription in WorkBuddy. The Mac app connects four custom chat models and provides two connector tools for text and image generation. It includes its own runtime.
 
 **[Download the Mac app and follow the illustrated setup guide](https://spicinutella.github.io/hku-models/)** · [GitHub release and checksum](https://github.com/spicinutella/hku-models/releases/tag/v1.1.0)

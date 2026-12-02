@@ -53,7 +53,7 @@ nav { gap: clamp(1rem, 3.5vw, 2.4rem); color: var(--muted); font-size: .86rem; }
 nav a { padding-block: .5rem; }
 nav a:hover, .brand:hover { color: var(--ink); text-decoration: underline; }
 .hero { display: grid; grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr); align-items: center; gap: clamp(2rem, 5.5vw, 5rem); padding-block: clamp(3.5rem, 8vw, 8rem); }
-.intro h1 { font-size: clamp(3.5rem, 6.2vw, 5.75rem); line-height: .98; letter-spacing: -.067em; font-weight: 650; margin: 0 0 1.45rem -.052em; }
+.intro h1 { font-size: clamp(3.5rem, 6.2vw, 5.75rem); line-height: .98; letter-spacing: -.038em; font-weight: 650; margin: 0 0 1.45rem -.052em; }
 .intro h1 span { display: block; }
 .intro > p:not(.compatibility) { max-width: 28rem; color: var(--muted); font-size: clamp(1.06rem, 1.45vw, 1.28rem); line-height: 1.48; letter-spacing: -.018em; margin: 0; }
 .download { display: inline-flex; align-items: center; justify-content: center; gap: .7rem; min-height: 2.95rem; margin-top: 1.95rem; padding: .65rem 1.23rem; border-radius: 2rem; background: var(--button); color: var(--button-ink); font-size: .99rem; font-weight: 600; letter-spacing: -.012em; text-decoration: none; }
@@ -94,7 +94,7 @@ figcaption { display: flex; justify-content: space-between; gap: 1rem; margin-to
 .guide { background: var(--guide); border-block: 1px solid var(--line); }
 .guide-section { display: grid; grid-template-columns: minmax(0, .74fr) minmax(0, 1.26fr); gap: clamp(3rem, 7vw, 7rem); padding-block: clamp(3rem, 6vw, 5.9rem); scroll-margin-top: 1rem; }
 .guide-section + .guide-section { border-top: 1px solid var(--line); }
-h2 { margin: 0; font-size: clamp(2.1rem, 4.2vw, 3.45rem); line-height: 1.04; font-weight: 630; letter-spacing: -.058em; }
+h2 { margin: 0; font-size: clamp(2.1rem, 4.2vw, 3.45rem); line-height: 1.04; font-weight: 630; letter-spacing: -.034em; }
 .section-heading p { max-width: 21rem; color: var(--muted); margin: 1rem 0; }
 .section-heading a { font-size: .93rem; }
 .steps { list-style: none; padding: 0; margin: 0; counter-reset: step; }

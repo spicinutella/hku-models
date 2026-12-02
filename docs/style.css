@@ -124,7 +124,6 @@ code { font: .85em/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; overflow
   .intro h1 { font-size: clamp(3.4rem, 10vw, 5rem); }
   .intro > p:not(.compatibility) { max-width: 33rem; }
   .product-preview { width: 100%; max-width: 38rem; }
-  .preview-stage { aspect-ratio: 1.6; }
   .guide-section { grid-template-columns: 1fr; gap: 1.85rem; }
   .section-heading p { max-width: 36rem; margin: .65rem 0; }
 }

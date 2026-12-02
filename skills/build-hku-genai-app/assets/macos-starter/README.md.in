@@ -1,0 +1,25 @@
+# {{APP_NAME}}
+
+{{APP_NAME}} is a native macOS app that sends one text prompt at a time to HKU’s GPT-6.2 Sol deployment (`gpt-6.2-sol`) and displays its reply. The default reasoning effort is `xhigh`.
+
+## Build and open
+
+On macOS 14 or later with Xcode Command Line Tools installed, run these commands in the project folder. The build uses the local Swift compiler and requires no subscription key or package downloads.
+
+```sh
+./build.sh
+open "build/{{APP_NAME}}.app"
+```
+
+For future launches, double-click **{{APP_NAME}}** in the `build` folder. The script creates an ad-hoc-signed app for the Mac architecture used to build it. For public distribution, use Developer ID signing and Apple notarization.
+
+## First prompt
+
+1. Sign in with your HKU account and apply for **Staff GenAI Services** for your project. [HKU staff subscription portal](https://developer.hku.hk/product#product=azure-openai-service-api)
+2. Once the subscription is active, reveal your primary or secondary key. [HKU developer profile](https://developer.hku.hk/profile)
+3. Open {{APP_NAME}}, enter the key in the masked field and choose **Save Key**. The app stores it in your Mac’s login keychain with synchronization disabled. Choose **Subscription Key…** in the app whenever you need to replace it.
+4. Type a prompt and choose **Send to HKU** or press Command–Return. Each send makes a request using your HKU subscription.
+
+## Customize
+
+Edit `Sources/App.swift`. `PromptWindow` defines the interface, `StaffChat` constructs the HTTPS request and reads the reply, and `Subscription` manages the key. The display name, version and bundle identifier are in `Info.plist`. Changing the bundle identifier selects a separate Keychain item. Rebuild with `./build.sh` after editing.

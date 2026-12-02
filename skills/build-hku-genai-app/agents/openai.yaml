@@ -1,0 +1,4 @@
+interface:
+  display_name: "Build an HKU GenAI App"
+  short_description: "Build your own app with an HKU subscription key"
+  default_prompt: "Use $build-hku-genai-app to build a Mac app that turns my pasted notes into action items using my own HKU subscription."

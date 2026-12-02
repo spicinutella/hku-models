@@ -4,10 +4,43 @@ Use your HKU Staff GenAI subscription in WorkBuddy. The Mac app connects four cu
 
 **[Download the Mac app and follow the illustrated setup guide](https://spicinutella.github.io/hku-models/)** · [GitHub release and checksum](https://github.com/spicinutella/hku-models/releases/tag/v1.1.0)
 
+## Apply for your own HKU API key
+
+1. Sign in with your HKU Portal account and open the product for your role. The staff link opens **Staff GenAI Services**. HKU also offers **Student GenAI Services**. [Staff application](https://developer.hku.hk/product#product=azure-openai-service-api) · [Student application](https://developer.hku.hk/product#product=student-genai-services)
+2. Enter a subscription name using the format below. Replace the example department, UID and project with your own. Use your HKU UID of up to eight characters. Use dots only between fields.
+
+   | Account | Subscription name format | Example |
+   | --- | --- | --- |
+   | Staff | `<department>.staff-genai-services.<UID>.<project-name>` | `its.staff-genai-services.tmchan.campus-notes` |
+   | Student | `student-genai-services.<UID>.<project-name>` | `student-genai-services.u1234567.study-planner` |
+
+3. Read the **Terms of Use**. If you agree, select **I agree to the Terms of Use** and choose **Subscribe**. Check **Your subscriptions** for the request. Once its status is **Active**, open your [developer portal profile](https://developer.hku.hk/profile).
+4. Find the subscription by the name you chose. Select **Show** next to **Primary key** or **Secondary key** and copy one key into your app’s masked key field. Keep the key out of coding chats and GitHub. Each person who uses the app can enter their own key.
+
+HKU shares AI credits between its web app and API portal. Check the API catalogue for the models included with your subscription. The model table below describes the staff integration. [HKU service and quota information](https://its.hku.hk/services/ai-as-a-service/hku-genai/) · [API catalogue](https://developer.hku.hk/apis)
+
+## Build your own app with Codex
+
+The **Build an HKU GenAI App** skill creates editable SwiftUI source and a double-clickable Mac app with your chosen name, bundle identifier and Keychain entry. The starter sends text prompts directly to GPT-6.2 Sol through HKU. It can be built before you have a key, and it runs independently of HKU Models and WorkBuddy. Building requires macOS 14 or later, Python 3 and Xcode Command Line Tools. [Browse the skill and starter source](skills/build-hku-genai-app/)
+
+1. Ask Codex to install the skill using this prompt.
+
+   ```text
+   $skill-installer install https://github.com/spicinutella/hku-models/tree/main/skills/build-hku-genai-app
+   ```
+
+2. Open your project in Codex and describe the app you want. Here is a sample request.
+
+   ```text
+   Use $build-hku-genai-app to build Campus Notes. Let me paste meeting notes and turn them into action items. Give it its own app identity and store my HKU key in macOS Keychain.
+   ```
+
+3. Open the generated app, save your key in its subscription field, and try a short prompt. For additional models, images or an optional WorkBuddy connector, ask Codex to extend your project using the skill’s HKU integration references.
+
 ## Install and connect
 
 1. On an Apple silicon Mac running macOS 14 or later, download the release ZIP, unzip it, and move **HKU Models.app** to **Applications**. Use this final location before configuring WorkBuddy. The release uses an ad-hoc signature and is not Apple-notarized. If macOS blocks the first launch, verify the ZIP against the release checksum and follow [Apple’s instructions](https://support.apple.com/en-hk/102445) if you trust the download.
-2. Open HKU Models. Paste your own **primary or secondary subscription key** in the masked field and choose **Save Key**. You can obtain a key for an active Staff GenAI Services subscription from the [HKU developer portal](https://developer.hku.hk/). To replace your key later, choose **Subscription Key…** in the app.
+2. Open HKU Models. Paste your own **primary or secondary subscription key** in the masked field and choose **Save Key**. To replace it later, choose **Subscription Key…** in the app.
 3. Quit WorkBuddy. Once HKU Models shows **Adapter is ready**, choose **Configure WorkBuddy**. Reopen WorkBuddy, start a chat and select an **HKU** entry under **Custom models**. Send a short message to verify access. The ready indicator confirms the local adapter is listening. HKU checks the key and available credits on model requests.
 4. For image generation, open **Experts · Skills · Connectors → Connectors → Custom connectors → hku-staff** in WorkBuddy and enable or trust the connector when prompted. Start a conversation with a host that supports tools and ask, for example, “Use hku-staff to generate an image of a lighthouse with gemini-nano-banana-2.1.” Images are saved in **Pictures/HKU Models**.
 

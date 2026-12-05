@@ -2,7 +2,9 @@
 
 **This is not an official HKU app, and the University does not endorse its use. Please use it at your own discretion. The creator of this software or skill should not be held responsible for any malicious or abusive use of the University’s resources.**
 
-Use your HKU Staff GenAI subscription in WorkBuddy. The Mac app connects four custom chat models and provides two connector tools for text and image generation. It includes its own runtime.
+Use your HKU Staff GenAI subscription in **WorkBuddy** or **Codex**. The Mac app includes its own runtime. WorkBuddy can use four HKU custom chat models directly. Codex connects to HKU Models as a local MCP (Model Context Protocol) server and can call `ask_hku` for text and `generate_hku_image` for images.
+
+**[Set up WorkBuddy](#install-and-connect-workbuddy)** · **[Connect Codex via MCP](#connect-codex-via-mcp)**
 
 **[Download the Mac app and follow the illustrated setup guide](https://spicinutella.github.io/hku-models/)** · [GitHub release and checksum](https://github.com/spicinutella/hku-models/releases/tag/v1.1.0)
 
@@ -39,7 +41,7 @@ The **Build an HKU GenAI App** skill creates editable SwiftUI source and a doubl
 
 3. Open the generated app, save your key in its subscription field, and try a short prompt. For additional models, images or an optional WorkBuddy connector, ask Codex to extend your project using the skill’s HKU integration references.
 
-## Install and connect
+## Install and connect WorkBuddy
 
 1. On an Apple silicon Mac running macOS 14 or later, download the release ZIP, unzip it, and move **HKU Models.app** to **Applications**. Use this final location before configuring WorkBuddy. The release uses an ad-hoc signature and is not Apple-notarized. If macOS blocks the first launch, verify the ZIP against the release checksum and follow [Apple’s instructions](https://support.apple.com/en-hk/102445) if you trust the download.
 2. Open HKU Models. Paste your own **primary or secondary subscription key** in the masked field and choose **Save Key**. To replace it later, choose **Subscription Key…** in the app.
@@ -69,6 +71,16 @@ Chat entries and connector tools accept text prompts. Availability and quota dep
 - To remove saved credentials, open **Keychain Access**, search for **HKU Models**, and delete the app’s subscription key and local WorkBuddy token. To remove the integration, remove the four HKU custom models and the `hku-staff` connector in WorkBuddy.
 - If an older adapter already occupies port 18765, quit that copy and choose **Start Adapter**. If HKU reports an invalid key, check your subscription and use **Subscription Key…** to replace it.
 
+## Connect Codex via MCP
+
+Install **HKU Models.app** in **Applications**, open it, and save your HKU subscription key. You do not need to install or configure WorkBuddy to use the MCP server. In your terminal, run:
+
+```sh
+codex mcp add hku-staff -- "/Applications/HKU Models.app/Contents/MacOS/HKUModels" --mcp
+```
+
+Adjust the path if you installed the app elsewhere. Start a new Codex session and ask it to use `ask_hku` for a text prompt or `generate_hku_image` for an image. Codex launches the server when it needs it. The HKU models are available as MCP tools, not as entries in Codex’s model picker.
+
 ## Connect another MCP client
 
 Register **HKU Models** as a local stdio server with this command and argument. Adjust the path if you installed the app in your personal Applications folder.
@@ -84,11 +96,7 @@ Register **HKU Models** as a local stdio server with this command and argument. 
 }
 ```
 
-Once the key is saved in the app, the client can launch this connector independently. `ask_hku(model, prompt, thinking_level?)` accepts a text prompt. `generate_hku_image(model, prompt)` returns a local image path. For Codex CLI, use:
-
-```sh
-codex mcp add hku-staff -- "/Applications/HKU Models.app/Contents/MacOS/HKUModels" --mcp
-```
+Once the key is saved in the app, the client can launch this connector independently. `ask_hku(model, prompt, thinking_level?)` accepts a text prompt. `generate_hku_image(model, prompt)` returns a local image path.
 
 An independent community project. Service access and subscriptions are provided by HKU.
 

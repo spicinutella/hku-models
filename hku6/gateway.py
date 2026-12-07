@@ -18,7 +18,7 @@ LOCAL_PORT = int(Path(__file__).with_name("port.txt").read_text().strip())
 if not 1 <= LOCAL_PORT <= 65535:
     raise ValueError("The port in hku6/port.txt must be between 1 and 65535.")
 LOCAL_URL = f"http://127.0.0.1:{LOCAL_PORT}"
-TextModel = Literal["gpt-6.2-sol", "gpt-6.2-astra", "gemini-4-carbon", "gemini-4-hydrogen"]
+TextModel = Literal["gpt-6.2-sol", "gpt-6.2-astra", "gemini-4-carbon", "gemini-4-hydrogen", "gemini-4-neon"]
 ImageModel = Literal["gpt-image-2.5-sunburst", "gemini-nano-banana-2.1"]
 ThinkingLevel = Literal["low", "medium", "high", "xhigh"]
 TEXT_MODELS = get_args(TextModel)
@@ -28,8 +28,8 @@ SUNBURST = IMAGE_MODELS[0]
 
 
 def default_level(model):
-    # Carbon and Nano Banana top out at HIGH on Google's native API.
-    return "high" if model in ("gemini-4-carbon", "gemini-nano-banana-2.1") else "xhigh"
+    # Use the HKU-tested HIGH setting for Neon, Carbon and Nano Banana.
+    return "high" if model in ("gemini-4-carbon", "gemini-4-neon", "gemini-nano-banana-2.1") else "xhigh"
 
 
 def resolve_level(model, requested):
@@ -79,7 +79,7 @@ def check(response):
 def chat_request(body):
     model = body.get("model")
     if model not in TEXT_MODELS:
-        raise Failure(400, "Choose one of the four HKU text model IDs.")
+        raise Failure(400, "Choose a supported HKU text model ID.")
     if not isinstance(body.get("messages"), list) or not body["messages"]:
         raise Failure(400, "Provide a non-empty messages array.")
     payload = dict(body)

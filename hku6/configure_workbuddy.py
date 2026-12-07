@@ -90,4 +90,4 @@ def configure(launcher):
         raise SystemExit("WorkBuddy settings contain invalid JSON. Correct the settings and retry.") from exc
     except OSError as exc:
         raise SystemExit("Could not read or save WorkBuddy settings. Check folder permissions and retry.") from exc
-    print("Four chat models and the hku-staff connector are configured.")
+    print(f"{len(gateway.TEXT_MODELS)} chat models and the hku-staff connector are configured.")

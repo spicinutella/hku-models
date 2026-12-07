@@ -8,7 +8,7 @@ mcp = FastMCP("HKU Staff GenAI")
 
 @mcp.tool()
 async def ask_hku(model: gateway.TextModel, prompt: str, thinking_level: gateway.ThinkingLevel | None = None) -> str:
-    """Ask an HKU text model. Defaults to xhigh on GPT and Hydrogen, high on Carbon. Optional override."""
+    """Ask an HKU text model. Defaults to xhigh on GPT and Hydrogen, high on Carbon and Neon. Optional override."""
     # Each request is independent of the calling client's conversation.
     return await gateway.ask(model, prompt, thinking_level)
 

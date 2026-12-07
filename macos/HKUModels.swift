@@ -29,7 +29,7 @@ private final class Presentation: ObservableObject {
     @Published var title = "Checking adapter"
     @Published var detail = "Looking for your HKU subscription."
     @Published var subscription = "Checking the login keychain…"
-    @Published var workBuddy = "Add four chat models and two image generators."
+    @Published var workBuddy = "Add HKU chat models and image generators."
     @Published var configuring = false
     weak var controller: Controller?
 }

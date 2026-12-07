@@ -34,6 +34,9 @@ class WorkBuddySetup(unittest.TestCase):
         self.assertEqual(result[0], other)
         self.assertEqual({r["id"] for r in result[1:]}, set(TEXT_MODELS))
         self.assertTrue(all(r["url"] == MODEL_URL and r["apiKey"] == "fake-local" for r in result[1:]))
+        # The WorkBuddy picker should start Neon at the same level as the MCP tool.
+        neon = next(row for row in result if row["id"] == "gemini-4-neon")
+        self.assertEqual(neon["reasoning"]["defaultEffort"], "high")
         data = json.loads(mcp_file.read_text())
         self.assertTrue(data["otherSetting"])
         self.assertEqual(data["mcpServers"]["other"], unrelated)

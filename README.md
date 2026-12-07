@@ -2,7 +2,7 @@
 
 **This is not an official HKU app, and the University does not endorse its use. Please use it at your own discretion. The creator of this software or skill should not be held responsible for any malicious or abusive use of the University’s resources.**
 
-Use your HKU Staff GenAI subscription in **WorkBuddy** or **Codex**. The Mac app includes its own runtime. WorkBuddy can use four HKU custom chat models directly. Codex connects to HKU Models as a local MCP (Model Context Protocol) server and can call `ask_hku` for text and `generate_hku_image` for images.
+Use your HKU Staff GenAI subscription in **WorkBuddy** or **Codex**. The Mac app includes its own runtime. WorkBuddy can use HKU custom chat models directly. Codex connects to HKU Models as a local MCP (Model Context Protocol) server and can call `ask_hku` for text and `generate_hku_image` for images.
 
 **[Set up WorkBuddy](#install-and-connect-workbuddy)** · **[Connect Codex via MCP](#connect-codex-via-mcp)**
 
@@ -52,23 +52,26 @@ Closing the app window keeps the local chat server running. The Dock icon reopen
 
 ## Models
 
+Gemini 4 Neon is available in builds from the current source. The v1.1.0 Mac download includes the other four chat models.
+
 | Model ID | Used for | Default reasoning |
 | --- | --- | --- |
 | `gpt-6.2-sol` | Chat | xhigh |
 | `gpt-6.2-astra` | Chat | xhigh |
 | `gemini-4-carbon` | Chat | high |
 | `gemini-4-hydrogen` | Chat | xhigh |
+| `gemini-4-neon` | Chat | high |
 | `gpt-image-2.5-sunburst` | Image generation | Image quality and size controls |
 | `gemini-nano-banana-2.1` | Image generation | high |
 
-Chat entries and connector tools accept text prompts. Availability and quota depend on your HKU subscription. Keep the local chat server running while using the four WorkBuddy custom models.
+Chat entries and connector tools accept text prompts. Availability and quota depend on your HKU subscription. Keep the local chat server running while using the WorkBuddy custom models.
 
 ## Local settings and privacy
 
 - The native app stores your HKU key in the macOS login keychain with synchronization disabled. Only the engine processing an HKU request needs that key. The app sends it to `https://api.hku.hk` in the request header.
-- WorkBuddy authenticates to `http://127.0.0.1:18765/workbuddy/v1/chat/completions` with a separate random token. **Configure WorkBuddy** writes the four entries in `~/.workbuddy-ai/models.json` and the `hku-staff` entry in `~/.workbuddy-ai/mcp.json`. The connector uses the installed app path. Existing entries for other services are preserved.
+- WorkBuddy authenticates to `http://127.0.0.1:18765/workbuddy/v1/chat/completions` with a separate random token. **Configure WorkBuddy** writes the model entries in `~/.workbuddy-ai/models.json` and the `hku-staff` entry in `~/.workbuddy-ai/mcp.json`. The connector uses the installed app path. Existing entries for other services are preserved.
 - The download site is static and has no key form. Model requests go from the local adapter to HKU. Text and image prompts you send are processed by the university’s service under your subscription.
-- To remove saved credentials, open **Keychain Access**, search for **HKU Models**, and delete the app’s subscription key and local WorkBuddy token. To remove the integration, remove the four HKU custom models and the `hku-staff` connector in WorkBuddy.
+- To remove saved credentials, open **Keychain Access**, search for **HKU Models**, and delete the app’s subscription key and local WorkBuddy token. To remove the integration, remove the HKU custom models and the `hku-staff` connector in WorkBuddy.
 - If an older adapter already occupies port 18765, quit that copy and choose **Start Adapter**. If HKU reports an invalid key, check your subscription and use **Subscription Key…** to replace it.
 
 ## Connect Codex via MCP

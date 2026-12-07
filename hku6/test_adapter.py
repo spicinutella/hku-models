@@ -1,9 +1,11 @@
 """Offline regression tests for WorkBuddy and Codex's request formats."""
+import asyncio
 import unittest
 from unittest.mock import AsyncMock, patch
 
 from fastapi.testclient import TestClient
 
+import connector
 import gateway
 import gemini_chat
 from server import app
@@ -23,6 +25,21 @@ class ClientContract(unittest.TestCase):
                 self.assertEqual(payload["reasoning_effort"], "xhigh")
         with self.assertRaises(gateway.Failure):
             gateway.resolve_level("gemini-4-carbon", "xhigh")
+
+    def test_neon_mcp(self):
+        # Confirm discovery and the native payload for both implicit and explicit HIGH.
+        tools = asyncio.run(connector.mcp.list_tools())
+        ask = next(tool for tool in tools if tool.name == "ask_hku")
+        self.assertIn("gemini-4-neon", ask.inputSchema["properties"]["model"]["enum"])
+        with patch("gateway.post", new_callable=AsyncMock) as post:
+            post.return_value = {"candidates": [{"content": {"parts": [{"text": "OK"}]}}]}
+            for level in (None, "high"):
+                with self.subTest(level=level):
+                    result = asyncio.run(connector.ask_hku("gemini-4-neon", "hello", level))
+                    self.assertEqual(result, "OK")
+                    path, body = post.await_args.args
+                    self.assertEqual(path, "/vertexai-gemini/gemini-4-neon:generateContent")
+                    self.assertEqual(body["generationConfig"]["thinkingConfig"]["thinkingLevel"], "HIGH")
 
     def test_workbuddy_chat_only_catalogue(self):
         # WorkBuddy includes tools even with tool calling disabled in the UI.
